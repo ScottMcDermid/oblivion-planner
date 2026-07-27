@@ -34,6 +34,7 @@ import { Panel, PanelHeader } from '@/components/Panel';
 import { useCharacterStore } from '@/data/characterStore';
 
 import attributes, {
+  attributeIcons,
   skillsByAttribute,
   NUM_FAVORED_ATTRIBUTES,
   shorthandByAttribute,
@@ -202,15 +203,21 @@ function CharacterContent({
           <Typography variant="caption" sx={{ color: 'text.secondary', pt: 0.5 }}>
             Choose 2 favored attributes and 7 major skills
           </Typography>
-          <div className="grid grid-cols-[2.5rem_1fr_3fr] place-items-center gap-y-0.5">
+          <div className="grid grid-cols-[3.5rem_1fr_3fr] place-items-center gap-y-0.5">
             <div />
             <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.7rem' }}>Favored</Typography>
             <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.7rem', justifySelf: 'start', pl: 1 }}>Skills</Typography>
             {attributes.map((attribute) => (
               <React.Fragment key={attribute}>
-                <Typography variant="caption" sx={{ textAlign: 'right', width: '100%', color: 'text.primary', fontSize: '0.7rem' }}>
-                  {shorthandByAttribute[attribute]}
-                </Typography>
+                <Box
+                  title={attribute}
+                  sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 0.5, width: '100%' }}
+                >
+                  {React.createElement(attributeIcons[attribute], { size: 11 })}
+                  <Typography variant="caption" sx={{ color: 'text.primary', fontSize: '0.7rem', lineHeight: 1 }}>
+                    {shorthandByAttribute[attribute]}
+                  </Typography>
+                </Box>
                 <Checkbox
                   size="small"
                   checked={favoredAttributes.includes(attribute)}

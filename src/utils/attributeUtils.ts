@@ -1,3 +1,8 @@
+import type { IconType } from 'react-icons';
+import { FaBolt, FaBrain, FaTheaterMasks } from 'react-icons/fa';
+import { FaClover, FaShieldHeart } from 'react-icons/fa6';
+import { GiCat, GiMeditation, GiMuscleUp } from 'react-icons/gi';
+
 import type { Skill } from '@/utils/skillUtils';
 
 export type Attribute =
@@ -116,5 +121,16 @@ export const shorthandByAttribute: { [key in Attribute]: AttributeShorthand } = 
 };
 
 export const NUM_FAVORED_ATTRIBUTES = 2;
+
+export const attributeIcons: Record<Attribute, IconType> = {
+  Strength: GiMuscleUp,
+  Intelligence: FaBrain,
+  Willpower: GiMeditation,
+  Agility: GiCat,
+  Speed: FaBolt,
+  Endurance: FaShieldHeart,
+  Personality: FaTheaterMasks,
+  Luck: FaClover,
+};
 
 export default attributes;
