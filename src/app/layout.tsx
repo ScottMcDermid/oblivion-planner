@@ -1,6 +1,8 @@
 import React from 'react';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import AppShell from '@/components/shell/AppShell';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/components/shell/tools';
 import './globals.css';
 
 const geistSans = localFont({
@@ -15,33 +17,23 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'Oblivion Planner',
-  description:
-    'Optimize your Oblivion character from start to finish. Plan skills, attributes, and level-ups to avoid inefficiencies and dominate Tamriel.',
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  icons: { icon: '/oblivion-tools-icon.ico' },
   openGraph: {
-    title: 'Oblivion Planner',
-    description:
-      'Optimize your Oblivion character from start to finish. Plan skills, attributes, and level-ups to avoid inefficiencies and dominate Tamriel.',
-    url: 'https://plan.oblivion.tools',
-    siteName: 'Oblivion Planner',
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: '/',
+    siteName: SITE_NAME,
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Oblivion Planner',
-    description:
-      'Optimize your Oblivion character from start to finish. Plan skills, attributes, and level-ups to avoid inefficiencies and dominate Tamriel.',
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
   },
-  alternates: {
-    canonical: 'https://plan.oblivion.tools',
-  },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
-  },
-  themeColor: '#1e1e1e',
   robots: {
     index: true,
     follow: true,
@@ -54,6 +46,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  themeColor: '#1e1e1e',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -62,7 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body id="root" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
